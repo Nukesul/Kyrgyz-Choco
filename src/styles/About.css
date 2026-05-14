@@ -1,0 +1,311 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800;1,900&family=Playfair+Display:ital,wght@1,700&display=swap");
+
+/* ══════════════════════════
+   BASE — ~80 vh, no scroll
+══════════════════════════ */
+.about {
+  position: relative;
+  min-height: 80svh;
+  background: #FAF6F0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ══════════════════════════
+   BLOBS (same palette as Home)
+══════════════════════════ */
+.about__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.about__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+}
+
+.about__blob--1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, #D2B48C 0%, #E8C89A 60%, transparent 80%);
+  top: -140px; left: -80px;
+  opacity: 0.45;
+  animation: aBlob1 12s ease-in-out infinite;
+}
+.about__blob--2 {
+  width: 360px; height: 360px;
+  background: radial-gradient(circle, #8B2E2E 0%, #A83535 60%, transparent 80%);
+  bottom: -60px; right: -80px;
+  opacity: 0.14;
+  animation: aBlob2 14s ease-in-out infinite;
+}
+.about__blob--3 {
+  width: 240px; height: 240px;
+  background: radial-gradient(circle, #D2B48C 0%, transparent 70%);
+  top: 45%; left: 50%;
+  opacity: 0.30;
+  animation: aBlob1 9s 1.5s ease-in-out infinite;
+}
+
+@keyframes aBlob1 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  33%     { transform: translate(14px,-18px) scale(1.04); }
+  66%     { transform: translate(-8px,10px) scale(0.97); }
+}
+@keyframes aBlob2 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  50%     { transform: translate(-14px,14px) scale(1.05); }
+}
+
+/* ══════════════════════════
+   ORNAMENT STRIPS
+══════════════════════════ */
+.about__ornament {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  line-height: 0;
+}
+.about__ornament--top  { margin-bottom: 4px; }
+.about__ornament--bottom { margin-top: 4px; }
+
+/* ══════════════════════════
+   INNER GRID
+══════════════════════════ */
+.about__inner {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 80px;
+}
+
+/* ══════════════════════════
+   ENTRY ANIMATIONS
+   Elements start hidden; .is-visible triggers them
+══════════════════════════ */
+.about__animate {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.about__animate.is-visible          { opacity: 1; transform: translateY(0); }
+.about__animate--d1.is-visible      { transition-delay: 0.10s; }
+.about__animate--d2.is-visible      { transition-delay: 0.22s; }
+.about__animate--d3.is-visible      { transition-delay: 0.34s; }
+.about__animate--d4.is-visible      { transition-delay: 0.46s; }
+.about__animate--d5.is-visible      { transition-delay: 0.58s; }
+
+/* ══════════════════════════
+   LEFT — TEXT
+══════════════════════════ */
+.about__left {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Eyebrow */
+.about__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Nunito", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #8B2E2E;
+  margin-bottom: 18px;
+}
+
+.about__eyebrow-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #D2B48C;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px #8B2E2E40;
+}
+
+/* Title */
+.about__title {
+  font-family: "Nunito", sans-serif;
+  font-size: clamp(36px, 4.2vw, 62px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -1px;
+  color: #2C1810;
+  margin: 0 0 22px;
+}
+
+.about__title-block {
+  display: inline-block;
+}
+
+.about__title em {
+  font-style: italic;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  color: #8B2E2E;
+  position: relative;
+  display: inline-block;
+}
+
+/* Same wavy underline as Home */
+.about__title em::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -5px;
+  width: 100%; height: 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='8'%3E%3Cpath d='M0 4 Q12 0 24 4 Q36 8 48 4' stroke='%238B2E2E' stroke-width='2.5' fill='none' stroke-opacity='.45' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 48px 8px;
+}
+
+/* Body text */
+.about__text {
+  font-family: "Nunito", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+  color: #8A6550;
+  margin: 0 0 16px;
+  max-width: 430px;
+}
+
+/* Signature */
+.about__signature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  font-family: "Nunito", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #B08060;
+  letter-spacing: 0.3px;
+}
+
+.about__sig-line {
+  width: 38px;
+  height: 2px;
+  background: linear-gradient(to right, #8B2E2E, #D2B48C);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════
+   RIGHT — MOUNTAIN + VALUES
+══════════════════════════ */
+.about__right {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* Mountain illustration */
+.about__mountain {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  opacity: 0;               /* overridden by .is-visible */
+  transform: translateY(22px);
+}
+.about__mountain.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.7s 0.1s ease, transform 0.7s 0.1s ease;
+}
+
+/* Values grid — 2×2 */
+.about__values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.about__val {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border: 1.5px solid #E8D5C0;
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: default;
+}
+
+.about__val:hover {
+  border-color: #D2B48C;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(210,180,140,0.22);
+}
+
+.about__val-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.about__val-label {
+  font-family: "Nunito", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: #2C1810;
+  margin: 0 0 2px;
+  line-height: 1.2;
+}
+
+.about__val-sub {
+  font-family: "Nunito", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #B08060;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* ══════════════════════════
+   RESPONSIVE
+══════════════════════════ */
+@media (max-width: 1100px) {
+  .about__inner { padding: 36px 48px; gap: 36px; }
+}
+
+@media (max-width: 860px) {
+  .about {
+    min-height: auto;
+    padding: 16px 0;
+  }
+  .about__inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 28px 28px 36px;
+    gap: 32px;
+  }
+  .about__eyebrow,
+  .about__text     { margin-left: auto; margin-right: auto; }
+  .about__signature { justify-content: center; }
+  .about__right    { order: -1; }
+  .about__mountain { max-width: 280px; }
+  .about__values   { max-width: 360px; margin: 0 auto; }
+}
+
+@media (max-width: 540px) {
+  .about__inner  { padding: 24px 18px 32px; }
+  .about__title  { font-size: 34px; }
+  .about__text   { font-size: 15px; }
+  .about__values { grid-template-columns: 1fr; max-width: 300px; }
+}

@@ -1,0 +1,376 @@
+/* ── Base ── */
+.header {
+  width: 100%;
+  height: 72px;
+  background-color: #D2B48C;
+  background-image: url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+  display: flex;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  overflow: visible;
+  transition: background-color 0.4s ease, top 0.3s ease;
+}
+
+.header--hidden { top: -72px; }
+.header--scrolled { background-color: #8B2E2E; background-image: none; }
+.header--menu-open { background-color: #8B2E2E; background-image: none; }
+
+/* ── Brand (лого картинка + текст) ── */
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 28px;
+  flex-shrink: 0;
+}
+
+.logo-cutout {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  background: #8B2E2E;
+  -webkit-mask-image: url("/public/docs/logo.png");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  -webkit-mask-position: center;
+  mask-image: url("/public/docs/logo.png");
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  mask-position: center;
+  transition: background 0.4s ease;
+}
+.logo-cutout--hidden { background: #ffffff; }
+
+.logo {
+  color: white;
+  font-size: 17px;
+  font-weight: bolder;
+  font-family: "Russo One", sans-serif;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  transition: letter-spacing 0.3s ease;
+  line-height: 1;
+}
+.logo--hidden { letter-spacing: 2px; }
+
+/* ── Вертикальный разделитель ── */
+.header__divider {
+  width: 1px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.3);
+  margin: 0 28px;
+  flex-shrink: 0;
+  border-radius: 1px;
+}
+
+/* ── Nav links ── */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex: 1;
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  position: relative;
+  padding-bottom: 2px;
+  transition: color 0.25s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0%;
+  height: 1px;
+  background: white;
+  border-radius: 1px;
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: white; }
+.nav-links a:hover::after { width: 100%; }
+
+/* ── Бургер ── */
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  margin-left: auto;
+  margin-right: 18px;
+  flex-shrink: 0;
+  z-index: 1100;
+}
+
+.burger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: white;
+  border-radius: 2px;
+  transition: transform 0.35s ease, opacity 0.25s ease;
+  transform-origin: center;
+}
+.burger--open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger--open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.burger--open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── Fullscreen меню ── */
+.fullscreen-menu {
+  position: fixed;
+  inset: 0;
+  background-color: #8B2E2E;
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+  opacity: 0;
+  clip-path: circle(0% at calc(100% - 40px) 36px);
+  transition: opacity 0.45s ease, clip-path 0.55s cubic-bezier(0.77, 0, 0.175, 1);
+  overflow: hidden;
+}
+.fullscreen-menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+  opacity: 0.1;
+  pointer-events: none;
+}
+.fullscreen-menu--open {
+  opacity: 1;
+  pointer-events: all;
+  clip-path: circle(150% at calc(100% - 40px) 36px);
+}
+
+/* ── Крестик ── */
+.fullscreen-menu__close {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: background 0.3s ease, transform 0.3s ease;
+  padding: 0;
+}
+.fullscreen-menu__close:hover {
+  background: rgba(255,255,255,0.2);
+  transform: rotate(90deg);
+}
+.fullscreen-menu__close span {
+  position: absolute;
+  width: 16px;
+  height: 2px;
+  background: white;
+  border-radius: 2px;
+}
+.fullscreen-menu__close span:nth-child(1) { transform: rotate(45deg); }
+.fullscreen-menu__close span:nth-child(2) { transform: rotate(-45deg); }
+
+/* ── Inner ── */
+.fullscreen-menu__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 96px 56px 48px;
+}
+
+.fullscreen-menu__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fullscreen-menu__link {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: white;
+  text-decoration: none;
+  font-family: "Russo One", sans-serif;
+  font-size: clamp(30px, 6.5vw, 60px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  line-height: 1.25;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: color 0.25s ease, gap 0.3s ease;
+  width: fit-content;
+}
+.fullscreen-menu--open .fullscreen-menu__link {
+  animation: linkFadeUp 0.5s ease forwards;
+}
+@keyframes linkFadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.fullscreen-menu__link:hover { color: #D2B48C; gap: 28px; }
+
+.fullscreen-menu__label { position: relative; }
+.fullscreen-menu__label::after {
+  content: "";
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0%; height: 2px;
+  background: #D2B48C;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+.fullscreen-menu__link:hover .fullscreen-menu__label::after { width: 100%; }
+
+.fullscreen-menu__num {
+  font-size: clamp(11px, 1.4vw, 14px);
+  color: rgba(255,255,255,0.3);
+  font-family: sans-serif;
+  font-weight: 400;
+  letter-spacing: 1px;
+  margin-top: 6px;
+  min-width: 22px;
+  transition: color 0.25s ease;
+}
+.fullscreen-menu__link:hover .fullscreen-menu__num { color: rgba(255,255,255,0.6); }
+
+.fullscreen-menu__arrow {
+  font-size: clamp(14px, 2vw, 24px);
+  color: rgba(255,255,255,0.2);
+  margin-top: 4px;
+  transition: color 0.25s ease, transform 0.3s ease;
+}
+.fullscreen-menu__link:hover .fullscreen-menu__arrow {
+  color: #D2B48C;
+  transform: translateX(6px);
+}
+
+/* ── Footer ── */
+.fullscreen-menu__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  padding-top: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.fullscreen-menu__copy {
+  color: rgba(255,255,255,0.35);
+  font-size: 12px;
+  margin: 0;
+}
+.fullscreen-menu__socials { display: flex; gap: 18px; flex-wrap: wrap; }
+.fullscreen-menu__socials a {
+  color: rgba(255,255,255,0.35);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  position: relative;
+  padding-bottom: 2px;
+  transition: color 0.25s ease;
+}
+.fullscreen-menu__socials a::after {
+  content: "";
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0%; height: 1px;
+  background: white;
+  transition: width 0.3s ease;
+}
+.fullscreen-menu__socials a:hover { color: white; }
+.fullscreen-menu__socials a:hover::after { width: 100%; }
+
+/* ── Свайп hint ── */
+.fullscreen-menu__swipe-hint {
+  display: none;
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.3);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  animation: hintPulse 2.5s ease-in-out infinite;
+}
+@keyframes hintPulse {
+  0%, 100% { opacity: 0.3; transform: translateX(-50%) translateY(0); }
+  50% { opacity: 0.6; transform: translateX(-50%) translateY(-4px); }
+}
+
+/* ════════════════════════
+   АДАПТАЦИЯ
+════════════════════════ */
+
+/* Средний десктоп */
+@media (max-width: 1100px) {
+  .nav-links { gap: 24px; }
+  .nav-links a { font-size: 11px; letter-spacing: 1.5px; }
+  .header__divider { margin: 0 20px; }
+}
+
+/* Маленький ноутбук */
+@media (max-width: 900px) {
+  .nav-links { gap: 18px; }
+  .nav-links a { font-size: 10px; letter-spacing: 1.2px; }
+  .header__divider { margin: 0 16px; }
+  .logo { font-size: 15px; }
+  .logo-cutout { width: 44px; height: 44px; }
+}
+
+/* Планшет — бургер */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .header__divider { display: none; }
+  .burger { display: flex; }
+
+  .header__brand { padding-left: 16px; gap: 8px; }
+  .logo-cutout { width: 42px; height: 42px; }
+  .logo { font-size: 14px; letter-spacing: 0.5px; }
+
+  .fullscreen-menu__inner { padding: 88px 28px 38px; }
+  .fullscreen-menu__swipe-hint { display: block; }
+}
+
+/* Телефон */
+@media (max-width: 480px) {
+  .header { height: 64px; }
+  .header--hidden { top: -64px; }
+
+  .header__brand { gap: 6px; padding-left: 12px; }
+  .logo-cutout { width: 36px; height: 36px; }
+  .logo { font-size: 12px; }
+  .burger { margin-right: 12px; }
+
+  .fullscreen-menu__inner { padding: 80px 20px 32px; }
+  .fullscreen-menu__footer { flex-direction: column; align-items: flex-start; }
+  .fullscreen-menu__close { top: 14px; right: 14px; }
+}
+
+/* Очень маленький */
+@media (max-width: 360px) {
+  .logo { font-size: 11px; }
+  .logo-cutout { width: 32px; height: 32px; }
+}
