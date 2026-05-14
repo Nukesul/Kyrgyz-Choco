@@ -2,7 +2,7 @@
   "name": "kyrgyz-chocolate",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://nukesul.github.io/Kyrgyz-Choco",
+  "homepage": "https://nukesul.github.io/Kyrgyz-Choco/",
   "dependencies": {
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
