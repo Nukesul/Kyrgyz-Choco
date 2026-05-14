@@ -1,0 +1,14 @@
+{
+  "files": {
+    "main.css": "/Kyrgyz-Choco/static/css/main.9b3d1474.css",
+    "main.js": "/Kyrgyz-Choco/static/js/main.3114989c.js",
+    "static/media/logo.png": "/Kyrgyz-Choco/static/media/logo.e9bbd727fa993dc7640f.png",
+    "index.html": "/Kyrgyz-Choco/index.html",
+    "main.9b3d1474.css.map": "/Kyrgyz-Choco/static/css/main.9b3d1474.css.map",
+    "main.3114989c.js.map": "/Kyrgyz-Choco/static/js/main.3114989c.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.9b3d1474.css",
+    "static/js/main.3114989c.js"
+  ]
+}
