@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "../styles/Home.css";
+import choco from "../assets/choco.png";
 
 const MARQUEE_ITEMS = [
   "🍫 Handcrafted",
@@ -8,149 +9,190 @@ const MARQUEE_ITEMS = [
   "🍯 Mountain Honey",
   "🫐 Sea Buckthorn",
   "🌰 Cedar Nut",
-  "❤️ Made with Love in Kyrgyzstan",
+  "❤️ Made in Kyrgyzstan",
+  "✨ Small Batch",
+];
+
+const STATS = [
+  { num: "100%", label: "Natural" },
+  { num: "3+",   label: "Ingredients" },
+  { num: "72%",  label: "Cacao" },
 ];
 
 export default function Home() {
-  const cardRef = useRef(null);
-  const bgRef   = useRef(null);
+  const bgRef  = useRef(null);
+  const imgRef = useRef(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
-  // Parallax on scroll
   useEffect(() => {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    let rafId;
     const onScroll = () => {
-      const y = window.scrollY;
-      if (bgRef.current)   bgRef.current.style.transform   = `translateY(${y * 0.28}px)`;
-      if (cardRef.current) cardRef.current.style.transform = `translateY(${y * 0.1}px)`;
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (bgRef.current)
+          bgRef.current.style.transform = `translateY(${y * 0.22}px)`;
+        if (imgRef.current)
+          imgRef.current.style.transform = `translateY(${y * 0.07}px)`;
+      });
     };
+
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(rafId);
+    };
   }, []);
 
-  // 3D tilt on mouse
+  const isTouch = useRef(
+    typeof window !== "undefined" &&
+      ("ontouchstart" in window || navigator.maxTouchPoints > 0)
+  );
+
   const onMouseMove = (e) => {
-    const el = e.currentTarget.getBoundingClientRect();
-    const x  = ((e.clientY - el.top)  / el.height - 0.5) * 14;
-    const y  = ((e.clientX - el.left) / el.width  - 0.5) * -14;
-    setTilt({ x, y });
+    if (isTouch.current) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    setTilt({
+      x: ((e.clientY - r.top)  / r.height - 0.5) * 9,
+      y: ((e.clientX - r.left) / r.width  - 0.5) * -9,
+    });
   };
   const onMouseLeave = () => setTilt({ x: 0, y: 0 });
 
   return (
     <section className="hero">
+      <div className="hero__line" aria-hidden="true" />
 
-      {/* ── Blobs ── */}
       <div className="hero__bg" ref={bgRef} aria-hidden="true">
         <div className="hero__blob hero__blob--1" />
         <div className="hero__blob hero__blob--2" />
         <div className="hero__blob hero__blob--3" />
+        <div className="hero__blob hero__blob--4" />
       </div>
 
-      {/* ── Main content ── */}
+      {/*
+        ── DESKTOP: 2-column grid (eyebrow + title + desc + actions + pills + stats | image)
+        ── MOBILE:  6 named grid areas stacked in this exact order:
+             [title] → [image] → [eyebrow] → [desc] → [actions] → [pills] → [stats]
+
+        Each element is placed into a named grid area so CSS can reorder
+        them independently of DOM order without touching JavaScript.
+        DOM order matches desktop reading order; CSS grid-area overrides for mobile.
+      */}
       <div className="hero__inner">
 
-        {/* Left column */}
-        <div className="hero__left">
+        {/* AREA: eyebrow — desktop: top of left col · mobile: row 3 */}
+        <span className="hero__eyebrow">
+          <span className="hero__eyebrow-dot" />
+          Kyrgyzstan · made with love
+        </span>
 
-          <span className="hero__eyebrow">
-            <span className="hero__eyebrow-dot" />
-            Kyrgyzstan · made with love
-          </span>
+        {/* AREA: title — desktop: left col row 2 · mobile: row 1 (first) */}
+        <h1 className="hero__title">
+          <span className="hero__title-line hero__title-line--1">Chocolate</span>
+          <span className="hero__title-line hero__title-line--2">you can</span>
+          <span className="hero__title-line hero__title-line--3"><em>feel</em></span>
+        </h1>
 
-          <h1 className="hero__title">
-            <span className="hero__title-line hero__title-line--1">Chocolate</span>
-            <span className="hero__title-line hero__title-line--2">you can</span>
-            <span className="hero__title-line hero__title-line--3">
-              <em>feel</em>
+        {/* AREA: desc — desktop: left col row 3 · mobile: row 4 */}
+        <p className="hero__desc">
+          Mountain honey, sea buckthorn and cedar from the Tian Shan —
+          all in one bar. Handcrafted. Genuinely wild.
+        </p>
+
+        {/* AREA: actions — desktop: left col row 4 · mobile: row 5 */}
+        <div className="hero__actions">
+          <a href="/shop" className="hero__cta">
+            <span className="hero__cta-label">Shop Now</span>
+            <span className="hero__cta-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path
+                  d="M3 8h10M9 4l4 4-4 4"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </span>
-          </h1>
-
-          <p className="hero__desc">
-            Mountain honey, sea buckthorn and cedar from the Tian Shan —
-            all in one bar. Handcrafted. Genuinely wild.
-          </p>
-
-          <div className="hero__actions">
-            <a href="/shop" className="hero__cta">
-              <span>Shop Now</span>
-              <span className="hero__cta-icon">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8"
-                    strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </span>
-            </a>
-            <a href="/about" className="hero__ghost">Our Story</a>
-          </div>
-
-          <div className="hero__pills">
-            <span className="hero__pill">🌿 Natural</span>
-            <span className="hero__pill">🏔️ Tian Shan</span>
-            <span className="hero__pill">✋ Handmade</span>
-          </div>
-
+          </a>
+          <a href="/about" className="hero__ghost">Our Story</a>
         </div>
 
-        {/* Right column */}
+        {/* AREA: pills — desktop: left col row 5 · mobile: row 6 */}
+        <div className="hero__pills">
+          <span className="hero__pill">🌿 Natural</span>
+          <span className="hero__pill">🏔️ Tian Shan</span>
+          <span className="hero__pill">✋ Handmade</span>
+        </div>
+
+        {/* AREA: stats — desktop: left col row 6 · mobile: row 7 */}
+        <div className="hero__stats" aria-label="Product stats">
+          {STATS.map((s, i) => (
+            <div key={s.label} style={{ display: "contents" }}>
+              <div className="hero__stat">
+                <span className="hero__stat-num">{s.num}</span>
+                <span className="hero__stat-label">{s.label}</span>
+              </div>
+              {i < STATS.length - 1 && (
+                <div className="hero__stat-divider" aria-hidden="true" />
+              )}
+            </div>
+          ))}
+        </div>
+
+        {/* AREA: image — desktop: right col spans all rows · mobile: row 2 */}
         <div
           className="hero__right"
           onMouseMove={onMouseMove}
           onMouseLeave={onMouseLeave}
         >
-          {/* Floating badges */}
           <div className="hero__bubble hero__bubble--1">
-            <span className="hero__bubble-dot"/>
+            <span className="hero__bubble-dot" />
             New Arrival
           </div>
-          <div className="hero__bubble hero__bubble--2">
-            320 som
-          </div>
-          <div className="hero__bubble hero__bubble--3">
-            ⭐ 5.0
-          </div>
+          <div className="hero__bubble hero__bubble--2">🌿 100% Natural</div>
+          <div className="hero__bubble hero__bubble--3">⭐ 5.0</div>
 
-          {/* Card with 3D effect */}
           <div
-            className="hero__card"
-            ref={cardRef}
+            className="hero__img-wrap"
+            ref={imgRef}
             style={{
-              transform: `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-              transition: tilt.x === 0 ? "transform 0.6s ease" : "transform 0.1s ease",
+              transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+              transition: tilt.x === 0
+                ? "transform 0.8s ease"
+                : "transform 0.1s ease",
             }}
           >
-            {/* Product image — vertical portrait format */}
-            <div className="hero__photo">
-              <img
-                className="hero__photo-img"
-                src="./docs/choco.png"
-                alt="Ala-Too Dark chocolate bar"
-              />
-              {/* Gradient overlay at bottom for smooth card-body blend */}
-              <div className="hero__photo-fade" />
-              {/* Shine */}
-              <div className="hero__photo-shine" />
+            <div className="hero__img-badge">
+              <span>🏔️</span> Tian Shan, KG
             </div>
 
-            <div className="hero__card-body">
-              <div className="hero__card-info">
-                <p className="hero__card-name">Ala-Too Dark</p>
-                <p className="hero__card-sub">with cedar nut · 80g</p>
+            <img
+              src={choco}
+              alt="Ala-Too Dark chocolate bar"
+              className="hero__img"
+              loading="eager"
+              decoding="async"
+            />
+
+            <div className="hero__img-fade" aria-hidden="true" />
+
+            <div className="hero__img-caption">
+              <div className="hero__img-caption-left">
+                <p className="hero__img-name">Ala-Too Dark</p>
+                <p className="hero__img-sub">Cedar nut · 80 g · 72%</p>
               </div>
-              <div className="hero__card-right">
-                <p className="hero__card-price">320 <span>som</span></p>
-                <button className="hero__card-btn" aria-label="Add to cart">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="2"
-                      strokeLinecap="round"/>
-                  </svg>
-                </button>
-              </div>
+              <span className="hero__img-tag">Handcrafted</span>
             </div>
           </div>
         </div>
+
       </div>
 
-      {/* ── Marquee ── */}
       <div className="hero__marquee" aria-hidden="true">
         <div className="hero__marquee-track">
           {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
@@ -162,13 +204,12 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Scroll indicator */}
       <div className="hero__scroll" aria-hidden="true">
+        <span className="hero__scroll-label">scroll</span>
         <span className="hero__scroll-mouse">
           <span className="hero__scroll-wheel" />
         </span>
       </div>
-
     </section>
   );
 }
